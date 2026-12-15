@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "aa4cca17de82a1deb3726bc22f9c310716d8aea6ce50a547adb0929b13f0d43c",
       "source": {
-        "revision": "37d691caf247be75c71dad88ab0bcf7492e06072",
+        "revision": "6779db19835922084c912f2acc25407d47ca78a6",
         "path": "README.md",
-        "sha256": "39bdbb1a10f1930269f46cb8ec6a26d79e2d5a546fe3ba22f30b2716430aa377",
+        "sha256": "fdfd4e569b46e65885c81daaf99658ecf85d70dc55d9a12462fd2c9b3387f61a",
         "authors": [
           "Henri Brocard",
           "Srinivasa Ramanujan"
