@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时 0!+1=2。任意 n!≥1，所以 x=0 或 x=1 也不会给出方程解。",
+      "clause": "natural-domain",
+      "conclusion": "取非负平方根覆盖所有能产生完全平方的下标，任意整数根由相应的正根及其相反数给出。",
+      "definitions": "n 表示阶乘下标，x 表示非负平方根。Lean 的自然数类型同时承载这两个变量。",
+      "dependencies": "本条用标准自然数阶乘、零阶乘约定和整数平方对取绝对值不变来核对范围。",
+      "hypotheses": "布罗卡尔用从一连乘至下标的表达式，原问和后续重述均未对下标设上界。",
+      "nonvacuity": "例如 n=4 与 x=5 都在量化域且满足方程。这说明定义域保留了原问讨论的现有解。",
+      "quantifiers": "冻结稿第 5 行和第 36 行对每一对非负整数提问，Lean 第 4 行全称量化 n 与 x。",
+      "scope_and_credit": "布罗卡尔第 166 问原文及拉马努金第 469 问重印决定下标含义。非负根是冻结稿明示的记法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 或 n=1 时左式为 2。根为 0 或 1 时右式至多为 1，两侧都不会产生额外匹配。",
+      "clause": "factorial-square-equation",
+      "conclusion": "方程恰好表达下标 n 的阶乘加一是平方为 x² 的数，移项不改变任何解。",
+      "definitions": "冻结稿中的 n! 对应 Nat.factorial n，x² 对应自然数幂 x ^ 2，等号两边都在自然数中解释。",
+      "dependencies": "只需阶乘定义、加一和平方，以及原页等式的移项。双语 KaTeX 渲染保留等号和平方上标。",
+      "hypotheses": "原式 n!=x²−1 与移项式在整数解释下等价。对任何解有 x²≥2，可在自然数中进行对应的减一。",
+      "nonvacuity": "代入 n=5 与 x=11，左侧为 120+1=121，右侧为 11²=121，直接核对了运算方向。",
+      "quantifiers": "此方程为 Lean 第 4 行所绑定的任意 n 和 x 的谓词，结论覆盖整个自然数定义域。",
+      "scope_and_credit": "布罗卡尔原刊印刷第 287 页给出加一形式，ErGr80 印刷第 77 页给出移项形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "验算可排除 n=0、1、2、3、6。若 n 属于三个给定下标，平方根唯一性排除了同一下标的另一自然数根。",
+      "clause": "exact-pair-classification",
+      "conclusion": "正向要求每组方程解列入三对。反向要求三个列出的配对均为解，故充要关系失败恰与出现额外解等价。",
+      "definitions": "冻结稿的三元素有序对集合由 Lean 第 6 行的三个合取分支的析取表达，两个坐标顺序一致。",
+      "dependencies": "固定上游第 39 行用存在平方根的下标集合表达。通过三次代入和自然数平方根唯一性，两种表述相互推出。",
+      "hypotheses": "题面没有附加计算上界或根的因子条件。三个给定下标各有唯一的非负平方根。",
+      "nonvacuity": "三个分支见证为 4!+1=25、5!+1=121、7!+1=5041，分别等于 5²、11²、71²。",
+      "quantifiers": "充要关系处在对 n、x 两个自然数的全称量化下。表外解允许在任意下标出现。",
+      "scope_and_credit": "拉马努金第 469 问给三个下标，Erdős 1963 年第 67 问给三正根，ErGr80 第 77 页记录三下标猜想。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea41baa17664fe1f2daf18f595746f75b9b81183e4d3ac4563c50ccb3fad746c",
+  "repository": "lean4human/L4H-20261215-012502-27F3-BrocardRamanujanConjecture",
+  "reviewer_operation": "site-review-arbFLfrm8fRLNwoBpiqcUfbpnBIhZxkG9LOLXuqJAuM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "布罗卡尔 1876 年印刷第 287 页第 166 问给出完整分类问题，拉马努金 1913 年第 469 问于 1927 年重印印刷第 327 页明确列出三个已知下标并求额外值。ErGr80 印刷第 77 页直接固定三个下标的猜想。验证三组正根并用非负平方根的唯一性，可把三个下标完全展开为三个有序对。增加零下标无影响，因为 0!+1=2，允许整数根符号则由绝对值与相反数还原。于是证成冻结目标就回答原问的全部范围，否证冻结目标就给出存在额外下标的结论。有限计算及受限根定理只在文献原有范围内提供背景。",
+  "source_digest": "fdfd4e569b46e65885c81daaf99658ecf85d70dc55d9a12462fd2c9b3387f61a",
+  "target_id": "proposition"
+}

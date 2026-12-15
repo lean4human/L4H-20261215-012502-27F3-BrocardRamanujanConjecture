@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "aa4cca17de82a1deb3726bc22f9c310716d8aea6ce50a547adb0929b13f0d43c",
-      "source": {
-        "revision": "6779db19835922084c912f2acc25407d47ca78a6",
-        "path": "README.md",
-        "sha256": "fdfd4e569b46e65885c81daaf99658ecf85d70dc55d9a12462fd2c9b3387f61a",
-        "authors": [
-          "Henri Brocard",
-          "Srinivasa Ramanujan"
-        ],
-        "locator": "Brocard, question 166, printed p. 287 (1876). Ramanujan, question 469 (1913), reproduced on p. 327 of the 1927 Collected Papers. Erdős and Graham, printed p. 77 (1980), paragraph beginning “An old conjecture.”",
-        "prior_credit": "Henri Brocard first posed the problem in 1876, and Srinivasa Ramanujan independently asked for further values in 1913. Erdős and Graham restated the three-index conjecture. Berndt and Galway, Matson, and Epstein and Glickman reported successively larger finite searches.\n亨利·布罗卡尔于 1876 年提问，斯里尼瓦瑟·拉马努金于 1913 年独立询问是否还有别的取值。埃尔德什与格雷厄姆重述了只有三个下标的猜想。伯恩特与戈尔韦、马特森、爱泼斯坦与格利克曼先后报告了范围更大的有限检索。"
-      },
       "reading": {
         "en": {
           "statement": "Does the following equivalence hold for every pair of nonnegative integers $n$ and $x$?\n\n$$\nn!+1=x^2 \\quad\\Longleftrightarrow\\quad (n,x)\\in\\{(4,5),(5,11),(7,71)\\}\n$$",
@@ -36,7 +23,44 @@
           "title": "布罗卡尔–拉马努金猜想",
           "value": "充要条件要求排除表外解，并验证表中的每一对都是解。否证这一命题即可推出还存在一组解。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0、1、2、3、6 分别给出 2、2、3、7、721，均非平方。任何 n!+1 至少为 2，排除 x=0、1。",
+        "correspondence": {
+          "conclusion": "Target.lean 第 5–6 行将方程与三个有序对的析取作充要连接。每一对本身可验算且根唯一，因此一个新的下标即足以否证。",
+          "correspondence": "布罗卡尔的阶乘下标 x 对应 Lean 的 n。原页形式 n!=x²−1 可移项为 n!+1=x²，整数根按绝对值对应唯一自然数根。",
+          "definitions": "冻结稿第 15–17、42–44 行约定标准阶乘与非负平方根。Target.lean 第 4–5 行用 ℕ、Nat.factorial 与自然数平方。",
+          "hypotheses": "下标和平方根均遍历自然数。原题没有大小上界、素性前提或额外整除条件。",
+          "reviewer": "site-review-arbFLfrm8fRLNwoBpiqcUfbpnBIhZxkG9LOLXuqJAuM",
+          "scope": "完整范围为所有自然数下标和根。原始三下标猜想与冻结的三对解分类相互推出，固定上游的下标集合形式也相互推出。",
+          "source_statement": "布罗卡尔第 166 问询问阶乘加一为完全平方的所有下标，拉马努金第 469 问询问三个已知下标之外的取值，ErGr80 第 77 页明确猜想恰有这三个下标。"
+        },
+        "dependencies": "冻结目标导入 Mathlib，接受以自然数、标准阶乘、幂及逻辑联结词作静态比对。来源等价性使用初等移项、平方根取绝对值与唯一性及三次代入。",
+        "domains": "Lean 的 ℕ 包含零。n=0 时阶乘加一为 2。任意整数平方根取绝对值给出同一下标的自然数根，根取相反数恢复负根。",
+        "evidence": {
+          "audit_sha256": "41043997e92da2f2a378cd3e0a9885cc3a84b268894ad085a2a8f3c4b8e1f7e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea41baa17664fe1f2daf18f595746f75b9b81183e4d3ac4563c50ccb3fad746c"
+        },
+        "nonvacuity": "4!+1=25=5²、5!+1=121=11²、7!+1=5041=71²。三个配对各有实值，反向蕴含可直接验算。",
+        "preparer": "site-publication-6779db19835922084c912f2acc25407d47ca78a6",
+        "reviewer": "site-review-arbFLfrm8fRLNwoBpiqcUfbpnBIhZxkG9LOLXuqJAuM",
+        "source_sha256": "fdfd4e569b46e65885c81daaf99658ecf85d70dc55d9a12462fd2c9b3387f61a",
+        "target_digest": "aa4cca17de82a1deb3726bc22f9c310716d8aea6ce50a547adb0929b13f0d43c"
+      },
+      "source": {
+        "authors": [
+          "Henri Brocard",
+          "Srinivasa Ramanujan"
+        ],
+        "locator": "Brocard, question 166, printed p. 287 (1876). Ramanujan, question 469 (1913), reproduced on p. 327 of the 1927 Collected Papers. Erdős and Graham, printed p. 77 (1980), paragraph beginning “An old conjecture.”",
+        "path": "README.md",
+        "prior_credit": "Henri Brocard first posed the problem in 1876, and Srinivasa Ramanujan independently asked for further values in 1913. Erdős and Graham restated the three-index conjecture. Berndt and Galway, Matson, and Epstein and Glickman reported successively larger finite searches.\n亨利·布罗卡尔于 1876 年提问，斯里尼瓦瑟·拉马努金于 1913 年独立询问是否还有别的取值。埃尔德什与格雷厄姆重述了只有三个下标的猜想。伯恩特与戈尔韦、马特森、爱泼斯坦与格利克曼先后报告了范围更大的有限检索。",
+        "revision": "6779db19835922084c912f2acc25407d47ca78a6",
+        "sha256": "fdfd4e569b46e65885c81daaf99658ecf85d70dc55d9a12462fd2c9b3387f61a"
+      },
+      "state": "ready",
+      "target_digest": "aa4cca17de82a1deb3726bc22f9c310716d8aea6ce50a547adb0929b13f0d43c"
     }
   }
 }
