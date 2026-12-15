@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012502-27F3-BrocardRamanujanConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "aa4cca17de82a1deb3726bc22f9c310716d8aea6ce50a547adb0929b13f0d43c",
+      "source": {
+        "revision": "37d691caf247be75c71dad88ab0bcf7492e06072",
+        "path": "README.md",
+        "sha256": "39bdbb1a10f1930269f46cb8ec6a26d79e2d5a546fe3ba22f30b2716430aa377",
+        "authors": [
+          "Henri Brocard",
+          "Srinivasa Ramanujan"
+        ],
+        "locator": "Brocard, question 166, printed p. 287 (1876). Ramanujan, question 469 (1913), reproduced on p. 327 of the 1927 Collected Papers. Erdős and Graham, printed p. 77 (1980), paragraph beginning “An old conjecture.”",
+        "prior_credit": "Henri Brocard first posed the problem in 1876, and Srinivasa Ramanujan independently asked for further values in 1913. Erdős and Graham restated the three-index conjecture. Berndt and Galway, Matson, and Epstein and Glickman reported successively larger finite searches.\n亨利·布罗卡尔于 1876 年提问，斯里尼瓦瑟·拉马努金于 1913 年独立询问是否还有别的取值。埃尔德什与格雷厄姆重述了只有三个下标的猜想。伯恩特与戈尔韦、马特森、爱泼斯坦与格利克曼先后报告了范围更大的有限检索。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the following equivalence hold for every pair of nonnegative integers $n$ and $x$?\n\n$$\nn!+1=x^2 \\quad\\Longleftrightarrow\\quad (n,x)\\in\\{(4,5),(5,11),(7,71)\\}\n$$",
+          "title": "Brocard–Ramanujan conjecture",
+          "value": "The equivalence captures both the absence of any additional solution and the realization of each listed pair. Disproving it would establish that an additional solution exists."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $n$ 和 $x$，下列充要条件是否成立？\n\n$$\nn!+1=x^2 \\quad\\Longleftrightarrow\\quad (n,x)\\in\\{(4,5),(5,11),(7,71)\\}\n$$",
+          "title": "布罗卡尔–拉马努金猜想",
+          "value": "充要条件要求排除表外解，并验证表中的每一对都是解。否证这一命题即可推出还存在一组解。"
+        }
+      }
+    }
+  }
 }
